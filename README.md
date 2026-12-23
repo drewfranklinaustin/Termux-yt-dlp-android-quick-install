@@ -1,2 +1,1 @@
-bash -c "$(curl -fsSL https://raw.githubusercontent.com/drewfranklinaustin/Termux-yt-dlp-android-quick-install/refs/heads/main/install.sh
-
+pkg install git -y && git clone https://github.com && cd Termux-yt-dlp-android-quick-install && bash install.sh
