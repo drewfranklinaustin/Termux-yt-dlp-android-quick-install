@@ -4,4 +4,4 @@ bash -c "$(curl -fsSL https://raw.githubusercontent.com/drewfranklinaustin/Termu
 
 Use this command to save files to SD Card 
 
-bash -c "$(curl -fsSL https://raw.githubusercontent.com/drewfranklinaustin/Termux-yt-dlp-android-quick install/main/install_ytsdc.sh)"
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/drewfranklinaustin/Termux-yt-dlp-android-quick- install/main/install_ytsdc.sh)"
