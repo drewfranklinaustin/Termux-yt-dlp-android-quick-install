@@ -37,6 +37,7 @@ INNER
 chmod +x ~/bin/termux-url-opener
 ln -sf ~/bin/termux-url-opener $PREFIX/bin/yt
 touch ~/.bashrc
+sed -i '/Setup Complete/d' ~/.bashrc
 grep -qxF 'export PATH="$HOME/.local/bin:$PATH"' ~/.bashrc || echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc
 grep -qxF 'alias up="pkg update && pkg upgrade -y"' ~/.bashrc || echo 'alias up="pkg update && pkg upgrade -y"' >> ~/.bashrc
 source ~/.bashrc
