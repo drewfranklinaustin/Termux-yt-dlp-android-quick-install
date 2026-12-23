@@ -1,0 +1,52 @@
+#!/data/data/com.termux/files/usr/bin/bash
+termux-setup-storage && sleep 2 && termux-change-repo
+pkg update && pkg upgrade -y -o Dpkg::Options::="--force-confnew"
+pkg install python python-yt-dlp ffmpeg deno -y
+mkdir -p ~/bin /storage/emulated/0/Music /storage/emulated/0/Movies
+
+cat << 'INNER' > ~/bin/termux-url-opener
+#!/data/data/com.termux/files/usr/bin/bash
+export PATH="$HOME/.local/bin:$PATH"
+
+# Automatically detect SD card ID; fall back to internal storage if missing
+SD_CARD=$(readlink ~/storage/external-1 2>/dev/null | cut -d'/' -f3)
+if [ -n "$SD_CARD" ]; then
+    BASE_DIR="/storage/$SD_CARD"
+else
+    BASE_DIR="/storage/emulated/0"
+fi
+
+URL="$1"
+if [ -z "$URL" ]; then
+    read -p "Paste YouTube URL: " URL
+fi
+
+echo "Saving to: $BASE_DIR"
+echo "1) Stream in VLC"
+echo "2) Download Audio (MP3)"
+echo "3) Download Video (MP4)"
+read -p "Choose an option (1-3): " choice
+
+case "$choice" in
+    2)
+        yt-dlp -x --audio-format mp3 --embed-thumbnail --add-metadata -P "$BASE_DIR/Music" -o "%(artist,uploader)s - %(title)s.%(ext)s" "$URL" || read -p "Error! Press Enter..."
+        ;;
+    3)
+        yt-dlp -f "bestvideo[ext=mp4]+bestaudio[ext=m4a]/best[ext=mp4]/best" --merge-output-format mp4 --embed-metadata -P "$BASE_DIR/Movies" -o "%(artist,uploader)s - %(title)s.%(ext)s" "$URL" || read -p "Error! Press Enter..."
+        ;;
+    *)
+        STREAM_URL=$(yt-dlp -f "best[ext=mp4]/best" -g "$URL")
+        [ -n "$STREAM_URL" ] && am start -a android.intent.action.VIEW -d "$STREAM_URL" -n org.videolan.vlc/org.videolan.vlc.gui.video.VideoPlayerActivity || read -p "Error! Press Enter..."
+        ;;
+esac
+
+echo "Operation Complete"
+INNER
+
+chmod +x ~/bin/termux-url-opener
+ln -sf ~/bin/termux-url-opener $PREFIX/bin/yt
+touch ~/.bashrc
+grep -qxF 'export PATH="$HOME/.local/bin:$PATH"' ~/.bashrc || echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc
+grep -qxF 'alias up="pkg update && pkg upgrade -y"' ~/.bashrc || echo 'alias up="pkg update && pkg upgrade -y"' >> ~/.bashrc
+source ~/.bashrc
+echo "Setup Complete"
