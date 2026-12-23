@@ -1,20 +1,36 @@
 #!/data/data/com.termux/files/usr/bin/bash
-termux-setup-storage && sleep 2 && termux-change-repo
+termux-setup-storage && sleep 2
+ln -sfn "$PREFIX/etc/termux/mirrors/north_america" "$PREFIX/etc/termux/chosen_mirrors"
+echo "deb https://termux.dev stable main" > "$PREFIX/etc/apt/sources.list"
 pkg update && pkg upgrade -y -o Dpkg::Options::="--force-confnew"
 pkg install python python-yt-dlp ffmpeg deno -y
+
 SD_CARD=$(readlink ~/storage/external-1 2>/dev/null | cut -d'/' -f3)
 BASE_DIR="${SD_CARD:+/storage/$SD_CARD}"
 BASE_DIR="${BASE_DIR:-/storage/emulated/0}"
-mkdir -p ~/bin "$BASE_DIR/Music" "$BASE_DIR/Movies"
+SETUP_NOTE=""
+
+if ! mkdir -p ~/bin "$BASE_DIR/Music" "$BASE_DIR/Movies" 2>/dev/null; then
+    BASE_DIR="/storage/emulated/0"
+    mkdir -p ~/bin "$BASE_DIR/Music" "$BASE_DIR/Movies"
+    SETUP_NOTE="Note: SD card root write blocked. Fell back to internal storage ($BASE_DIR)."
+fi
 
 cat << 'INNER' > ~/bin/termux-url-opener
 #!/data/data/com.termux/files/usr/bin/bash
 export PATH="$HOME/.local/bin:$PATH"
 
-# Automatically detect SD card ID; fall back to internal storage if missing
+# Automatically detect SD card ID; fall back to internal storage if missing or blocked
 SD_CARD=$(readlink ~/storage/external-1 2>/dev/null | cut -d'/' -f3)
 BASE_DIR="${SD_CARD:+/storage/$SD_CARD}"
 BASE_DIR="${BASE_DIR:-/storage/emulated/0}"
+FALLBACK_MSG=""
+
+if ! mkdir -p "$BASE_DIR/Music" "$BASE_DIR/Movies" 2>/dev/null; then
+    BASE_DIR="/storage/emulated/0"
+    mkdir -p "$BASE_DIR/Music" "$BASE_DIR/Movies"
+    FALLBACK_MSG="Note: SD card root write blocked. Saved to internal storage ($BASE_DIR)."
+fi
 
 URL="$1"
 if [ -z "$URL" ]; then
@@ -40,6 +56,7 @@ case "$choice" in
         ;;
 esac
 
+[ -n "$FALLBACK_MSG" ] && echo "$FALLBACK_MSG"
 echo "Operation Complete"
 INNER
 
@@ -49,4 +66,5 @@ touch ~/.bashrc
 grep -qxF 'export PATH="$HOME/.local/bin:$PATH"' ~/.bashrc || echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc
 grep -qxF 'alias up="pkg update && pkg upgrade -y"' ~/.bashrc || echo 'alias up="pkg update && pkg upgrade -y"' >> ~/.bashrc
 source ~/.bashrc
+[ -n "$SETUP_NOTE" ] && echo "$SETUP_NOTE"
 echo "Setup Complete"
