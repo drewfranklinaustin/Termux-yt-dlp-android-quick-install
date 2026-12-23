@@ -21,16 +21,18 @@ read -p "Choose an option (1-3): " choice
 
 case "$choice" in
     2)
-        yt-dlp -x --audio-format mp3 --embed-thumbnail --add-metadata -P  /storage/emulated/0/Music "$URL" || read -p "Error! Press Enter..."
+        yt-dlp -x --audio-format mp3 --embed-thumbnail --add-metadata -P /storage/emulated/0/Music "$URL" || read -p "Error! Press Enter..."
         ;;
     3)
-        yt-dlp -f "bestvideo[ext=mp4]+bestaudio[ext=m4a]/best[ext=mp4]/best" --merge-output-format mp4 --embed-metadata -P  /storage/emulated/0/Movies  "$URL" || read -p "Error! Press Enter..."
+        yt-dlp -f "bestvideo[ext=mp4]+bestaudio[ext=m4a]/best[ext=mp4]/best" --merge-output-format mp4 --embed-metadata -P /storage/emulated/0/Movies "$URL" || read -p "Error! Press Enter..."
         ;;
     *)
         STREAM_URL=$(yt-dlp -f "best[ext=mp4]/best" -g "$URL")
         [ -n "$STREAM_URL" ] && am start -a android.intent.action.VIEW -d "$STREAM_URL" -n org.videolan.vlc/org.videolan.vlc.gui.video.VideoPlayerActivity || read -p "Error! Press Enter..."
         ;;
 esac
+INNER
+
 
 chmod +x ~/bin/termux-url-opener
 ln -sf ~/bin/termux-url-opener $PREFIX/bin/yt
