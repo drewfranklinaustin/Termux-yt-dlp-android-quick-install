@@ -1,7 +1,6 @@
 #!/data/data/com.termux/files/usr/bin/bash
 termux-setup-storage
 termux-change-repo
-termux-setup-storage
 pkg update && pkg upgrade -y
 pkg install python python-yt-dlp ffmpeg deno -y
 mkdir -p ~/bin  /storage/emulated/0/Music  /storage/emulated/0/Movies
@@ -32,7 +31,6 @@ case "$choice" in
         [ -n "$STREAM_URL" ] && am start -a android.intent.action.VIEW -d "$STREAM_URL" -n org.videolan.vlc/org.videolan.vlc.gui.video.VideoPlayerActivity || read -p "Error! Press Enter..."
         ;;
 esac
-INNER
 
 chmod +x ~/bin/termux-url-opener
 ln -sf ~/bin/termux-url-opener $PREFIX/bin/yt
