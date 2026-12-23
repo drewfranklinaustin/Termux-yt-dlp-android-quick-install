@@ -1,5 +1,7 @@
 #!/data/data/com.termux/files/usr/bin/bash
-termux-setup-storage && sleep 2 && termux-change-repo
+termux-setup-storage && sleep 2
+ln -sfn "$PREFIX/etc/termux/mirrors/north_america" "$PREFIX/etc/termux/chosen_mirrors"
+echo "deb https://termux.dev stable main" > "$PREFIX/etc/apt/sources.list"
 pkg update && pkg upgrade -y -o Dpkg::Options::="--force-confnew"
 pkg install python python-yt-dlp ffmpeg deno -y
 mkdir -p ~/bin /storage/emulated/0/Music /storage/emulated/0/Movies
@@ -37,7 +39,6 @@ INNER
 chmod +x ~/bin/termux-url-opener
 ln -sf ~/bin/termux-url-opener $PREFIX/bin/yt
 touch ~/.bashrc
-sed -i '/Setup Complete/d' ~/.bashrc
 grep -qxF 'export PATH="$HOME/.local/bin:$PATH"' ~/.bashrc || echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc
 grep -qxF 'alias up="pkg update && pkg upgrade -y"' ~/.bashrc || echo 'alias up="pkg update && pkg upgrade -y"' >> ~/.bashrc
 source ~/.bashrc
