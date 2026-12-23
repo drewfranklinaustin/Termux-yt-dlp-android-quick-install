@@ -2,7 +2,10 @@
 termux-setup-storage && sleep 2 && termux-change-repo
 pkg update && pkg upgrade -y -o Dpkg::Options::="--force-confnew"
 pkg install python python-yt-dlp ffmpeg deno -y
-mkdir -p ~/bin /storage/emulated/0/Music /storage/emulated/0/Movies
+SD_CARD=$(readlink ~/storage/external-1 2>/dev/null | cut -d'/' -f3)
+BASE_DIR="${SD_CARD:+/storage/$SD_CARD}"
+BASE_DIR="${BASE_DIR:-/storage/emulated/0}"
+mkdir -p ~/bin "$BASE_DIR/Music" "$BASE_DIR/Movies"
 
 cat << 'INNER' > ~/bin/termux-url-opener
 #!/data/data/com.termux/files/usr/bin/bash
@@ -10,11 +13,8 @@ export PATH="$HOME/.local/bin:$PATH"
 
 # Automatically detect SD card ID; fall back to internal storage if missing
 SD_CARD=$(readlink ~/storage/external-1 2>/dev/null | cut -d'/' -f3)
-if [ -n "$SD_CARD" ]; then
-    BASE_DIR="/storage/$SD_CARD"
-else
-    BASE_DIR="/storage/emulated/0"
-fi
+BASE_DIR="${SD_CARD:+/storage/$SD_CARD}"
+BASE_DIR="${BASE_DIR:-/storage/emulated/0}"
 
 URL="$1"
 if [ -z "$URL" ]; then
