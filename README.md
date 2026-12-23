@@ -1,2 +1,2 @@
-curl -I https://githubusercontent.com/drewfranklinaustin/Termux-yt-dlp-android-quick-install/main/install.sh
+curl -I https://raw.githubusercontent.com/drewfranklinaustin/Termux-yt-dlp-android-quick-install/refs/heads/main/install.sh
 
