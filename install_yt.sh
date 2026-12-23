@@ -1,9 +1,9 @@
 #!/data/data/com.termux/files/usr/bin/bash
-termux-setup-storage
-termux-change-repo
-pkg update && pkg upgrade -y
+termux-setup-storage && sleep 2 && termux-change-repo
+pkg update && pkg upgrade -y -o Dpkg::Options::="--force-confnew"
 pkg install python python-yt-dlp ffmpeg deno -y
-mkdir -p ~/bin  /storage/emulated/0/Music  /storage/emulated/0/Movies
+mkdir -p ~/bin /storage/emulated/0/Music /storage/emulated/0/Movies
+# Add your custom ~/bin/termux-url-opener block here, then finish with chmod +x and symlinking
 
 cat << 'INNER' > ~/bin/termux-url-opener
 #!/data/data/com.termux/files/usr/bin/bash
