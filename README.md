@@ -7,4 +7,4 @@ curl -fsSL https://raw.githubusercontent.com/drewfranklinaustin/Termux-yt-dlp-an
 
 Import Repositories
 
-curl -fsSL https://githubusercontent.com -o import-repo.sh && bash import-repo.sh
+curl -fsSL https://raw.githubusercontent.com/drewfranklinaustin/Termux-yt-dlp-android-quick-install/refs/heads/main/import-repo.sh -o import-repo.sh && bash import-repo.sh
