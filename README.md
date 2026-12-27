@@ -3,3 +3,8 @@ curl -fsSL https://raw.githubusercontent.com/drewfranklinaustin/Termux-yt-dlp-an
 clear ssh keys
 
 curl -fsSL https://raw.githubusercontent.com/drewfranklinaustin/Termux-yt-dlp-android-quick-install/refs/heads/main/clearssh.sh | bash
+
+
+Import Repositories
+
+curl -fsSL https://githubusercontent.com -o import-repo.sh && bash import-repo.sh
